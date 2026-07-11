@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interpolation Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            width: 420px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1565C0;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #1565C0;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0D47A1;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Interpolation Search</h2>
+
+    <input type="text" id="array"
+        placeholder="Enter sorted numbers (e.g. 10,20,30,40,50)">
+
+    <input type="number" id="key"
+        placeholder="Enter element to search">
+
+    <button onclick="interpolationSearch()">Search</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function interpolationSearch() {
+
+    let arr = document.getElementById("array").value
+        .split(",")
+        .map(Number);
+
+    let key = Number(document.getElementById("key").value);
+
+    let low = 0;
+    let high = arr.length - 1;
+
+    while (
+        low <= high &&
+        key >= arr[low] &&
+        key <= arr[high]
+    ) {
+
+        if (low === high) {
+            if (arr[low] === key) {
+                document.getElementById("result").innerHTML =
+                    "Element found at index " + low;
+            } else {
+                document.getElementById("result").innerHTML =
+                    "Element not found";
+            }
+            return;
+        }
+
+        let pos = low + Math.floor(
+            ((key - arr[low]) * (high - low)) /
+            (arr[high] - arr[low])
+        );
+
+        if (arr[pos] === key) {
+            document.getElementById("result").innerHTML =
+                "Element found at index " + pos;
+            return;
+        }
+
+        if (arr[pos] < key) {
+            low = pos + 1;
+        } else {
+            high = pos - 1;
+        }
+    }
+
+    document.getElementById("result").innerHTML =
+        "Element not found";
+}
+
+</script>
+
+</body>
+</html>
